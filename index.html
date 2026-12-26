@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141a22">
+<title>For Jorge</title>
+<script>
+const V = 'v=bff7d999', stamp = (u) => /(^|\/)assets\/[^?]*$/.test(u) ? u + '?' + V : u, get = window.fetch.bind(window), img = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+window.fetch = (u, o) => get(typeof u === 'string' || u instanceof URL ? stamp(String(u)) : u, o);
+Object.defineProperty(HTMLImageElement.prototype, 'src', { ...img, set(u) { img.set.call(this, stamp(String(u))); } });
+get(location.pathname, { cache: 'no-store' }).then((r) => r.text()).then((t) => { const m = /'(v=[0-9a-f]{8})'/.exec(t); if (m && m[1] !== V && sessionStorage.v !== m[1]) { sessionStorage.v = m[1]; get(location.href, { cache: 'reload' }).then(() => location.reload()); } }).catch(() => {});
+</script>
+<script src="trail.js?v=bff7d999"></script>
+<style>#still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js?v=bff7d999","./place.js":"./place.js?v=bff7d999","./car.js":"./car.js?v=bff7d999","./figure.js":"./figure.js?v=bff7d999","./sound.js":"./sound.js?v=bff7d999","./lib/steady.js":"./lib/steady.js?v=bff7d999","./shots.js":"./shots.js?v=bff7d999","./act.js":"./act.js?v=bff7d999","./act-dent.js":"./act-dent.js?v=bff7d999","./act-front.js":"./act-front.js?v=bff7d999","./lib/pics.js":"./lib/pics.js?v=bff7d999","./lib/unpack.js":"./lib/unpack.js?v=bff7d999","./lib/OrbitControls.js":"./lib/OrbitControls.js?v=bff7d999","./lib/BufferGeometryUtils.js":"./lib/BufferGeometryUtils.js?v=bff7d999","./lib/RoundedBoxGeometry.js":"./lib/RoundedBoxGeometry.js?v=bff7d999","./assets/figure/extremities.js":"./assets/figure/extremities.js?v=bff7d999","./lib/three.module.js":"./lib/three.module.js?v=bff7d999"}}</script>
+<link rel="modulepreload" href="lib/three.module.js?v=bff7d999">
+<link rel="modulepreload" href="app.js?v=bff7d999">
+<link rel="modulepreload" href="place.js?v=bff7d999">
+<link rel="modulepreload" href="car.js?v=bff7d999">
+<link rel="modulepreload" href="figure.js?v=bff7d999">
+<link rel="modulepreload" href="sound.js?v=bff7d999">
+<link rel="modulepreload" href="shots.js?v=bff7d999">
+<link rel="modulepreload" href="lib/OrbitControls.js?v=bff7d999">
+<link rel="modulepreload" href="lib/steady.js?v=bff7d999">
+<link rel="modulepreload" href="lib/pics.js?v=bff7d999">
+<link rel="modulepreload" href="lib/unpack.js?v=bff7d999">
+<link rel="modulepreload" href="lib/BufferGeometryUtils.js?v=bff7d999">
+<link rel="modulepreload" href="assets/figure/extremities.js?v=bff7d999">
+<script>for (const e of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(e, () => { const A = window.AudioContext || window.webkitAudioContext; if (A && !window.ear) { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch {} window.ear = new A(); } if (window.ear && window.ear.state !== 'running' && !document.hidden) window.ear.resume(); }, true);</script>
+<script>for (const [h, a] of [['place/place-p.bin', 'fetch'], ['figure/clothes-1.bin', 'fetch'], ['figure/extremities-p.bin', 'fetch'], ['car/car-' + (isPhone ? 'l' : 'h') + '-p.bin', 'fetch'], ['place/place.json', 'fetch'], ...['tiles_d', 'tiles_n', 'cards', 'roof_d', 'roof_n', 'tarp_n'].map((n) => ['place/' + n + (isPhone ? '_s' : '') + '.webp', 'fetch']), ...['light_ground', 'light_walls', 'splat', 'detail', 'light_ground_t', 'grime', 'glow_d', 'glow_e', 'brick', 'sky', 'tuft', 'env'].map((n) => ['place/' + n + '.webp', 'fetch'])]) { const l = document.createElement('link'); l.rel = 'preload'; l.as = a; l.fetchPriority = 'low'; l.href = stamp('assets/' + h); if (a === 'fetch') l.crossOrigin = 'anonymous'; document.head.append(l); }</script>
+<style>
+:root{color-scheme:dark;--on:#ffb93d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#141a22;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#f3f1ec}
+canvas{contain:strict;position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .45s}
+.on canvas{opacity:1}
+/* while it loads, a dented little Scion drives along the line in the rain. Only transform and opacity move, so it keeps going while the phone is busy */
+#wait{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));width:min(300px,76vw);margin-left:calc(min(300px,76vw)/-2);height:3px;border-radius:2px;background:#ffffff2e;transition:opacity .4s .25s;pointer-events:none}
+#wait b{position:absolute;inset:0;border-radius:2px;background:var(--on);transform:scaleX(.06);transform-origin:0 50%;transition:transform 1.4s cubic-bezier(.3,.6,.4,1)}
+#wait .ride{position:absolute;left:0;bottom:1px;width:100%;height:62px;transform:translateX(-88%);transition:transform 1.4s cubic-bezier(.3,.6,.4,1)}
+#wait .car{position:absolute;right:-14px;bottom:0;width:112px;height:50px;animation:bob .62s ease-in-out infinite;will-change:transform}
+#wait .car>*{position:absolute}
+#wait .shell{left:0;top:0;width:112px;height:50px;stroke:none}
+#wait .wheel{width:20px;height:20px;bottom:-1px;border-radius:50%;background:radial-gradient(circle,#2a2d31 0 14%,#0000 15%),conic-gradient(#d9d8d3 0 9%,#4a4f55 0 20%,#d9d8d3 0 29%,#4a4f55 0 40%,#d9d8d3 0 49%,#4a4f55 0 60%,#d9d8d3 0 69%,#4a4f55 0 80%,#d9d8d3 0 89%,#4a4f55 0);box-shadow:0 0 0 3.500px #15171a inset;animation:roll .55s linear infinite;will-change:transform}
+#wait .flap{right:0;bottom:7px;width:11px;height:13px;border-radius:3px 6px 5px 2px;background:linear-gradient(#cfc8ba,#8f897d);transform-origin:20% 0;animation:flap .5s ease-in-out infinite;will-change:transform}
+#wait .wipe{right:29px;top:14.500px;width:17px;height:2px;border-radius:1px;background:#14171b;transform-origin:100% 50%;animation:wipe .8s ease-in-out infinite;will-change:transform}
+#wait .beam{left:106px;bottom:8px;width:64px;height:22px;background:linear-gradient(90deg,#ffe9b0b0,#ffe9b000);clip-path:polygon(0 40%,100% 0,100% 100%,0 62%);animation:beam 1.7s steps(2,jump-none) infinite}
+#wait .drops{left:-14px;top:-46px;width:150px;height:96px;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 40%,#000);mask:linear-gradient(#0000,#000 40%,#000)}
+#wait .drops::before{content:"";position:absolute;left:-20px;top:-64px;width:200px;height:200px;background:radial-gradient(ellipse 1px 7px at 12px 14px,#cfe0f2c0 60%,#0000),radial-gradient(ellipse 1px 6px at 39px 41px,#cfe0f2a0 60%,#0000),radial-gradient(ellipse 1px 8px at 25px 58px,#cfe0f290 60%,#0000),radial-gradient(ellipse 1px 6px at 48px 6px,#cfe0f2a0 60%,#0000);background-size:52px 64px;animation:fall .42s linear infinite;will-change:transform}
+.on #wait{opacity:0}
+.on #wait .ride{transform:translateX(60%);transition:transform .7s cubic-bezier(.5,0,.9,.6)}
+@keyframes roll{to{transform:rotate(1turn)}}
+@keyframes bob{50%{transform:translateY(-1.500px) rotate(-.6deg)}}
+@keyframes flap{0%,100%{transform:rotate(3deg)}45%{transform:rotate(19deg)}}
+@keyframes wipe{0%,100%{transform:rotate(24deg)}50%{transform:rotate(50deg)}}
+@keyframes beam{0%,72%{opacity:1}80%{opacity:.25}100%{opacity:1}}
+@keyframes fall{to{transform:translate(-7px,64px)}}
+@media (prefers-reduced-motion:reduce){#wait *,#wait .drops::before{animation:none!important}}
+nav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;padding:0 12px;opacity:0;transition:opacity .5s .3s;pointer-events:none}
+.on nav,.soon nav{opacity:1}
+.soon:not(.on) nav{transition-delay:0s}
+.soon:not(.on) nav button:not(#fix){display:none}
+.soon:not(.on) nav #fix:not(.call){background:#1f6fe0;color:#fff;animation:kept .7s ease-in-out infinite alternate}
+@keyframes kept{to{opacity:.62}}
+nav button{pointer-events:auto;appearance:none;border:0;flex:0 1 68px;min-width:0;height:58px;padding:7px 8px 6px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;font:inherit;font-size:12.5px;color:#e9e6df;background:#121a24e6;box-shadow:inset 0 0 0 1px #ffffff1c;cursor:pointer;transition:background .35s,color .35s,transform .12s}
+nav button:active{transform:scale(.95)}
+nav button[aria-pressed=true]{color:var(--on);background:#1d1a14ee;box-shadow:inset 0 0 0 1.500px #ffb93d8c}
+:is(.on,.soon) nav #fix.call{background:#1f6fe0;color:#fff;box-shadow:0 0 0 0 #4b97ff99,inset 0 0 0 1px #ffffff40;animation:call 1.9s 2.6s ease-out infinite}
+@keyframes call{0%{box-shadow:0 0 0 0 #4b97ffb0,inset 0 0 0 1px #ffffff40}70%,100%{box-shadow:0 0 0 16px #4b97ff00,inset 0 0 0 1px #ffffff40}}
+.film nav #fix{background:#1f6fe0;color:#fff}
+@media (prefers-reduced-motion:reduce){:is(.on,.soon) nav #fix{animation:none!important}}
+nav button:focus-visible,#mute:focus-visible{outline:2px solid #ffc27a;outline-offset:2px}
+nav button[hidden]{display:none}
+#fix{position:relative;overflow:hidden}
+#fix .go{position:absolute;inset:0;padding:inherit;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;background:var(--on);color:#1c1206;pointer-events:none;clip-path:polygon(50% 50%,50% 0,50% 0)}
+nav .prize{position:relative;animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
+nav .prize::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--on);box-shadow:0 0 24px #ffb93d99;opacity:0;animation:glow 1.5s .5s ease-in-out infinite;will-change:opacity}
+nav .prize svg,nav .prize .n{position:relative}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes glow{50%{opacity:.62}}
+@media (prefers-reduced-motion:reduce){nav .prize{animation:none;box-shadow:inset 0 0 0 2px #ffc91f}}
+#words{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,8px);width:min(420px,calc(100vw - 32px));padding:11px 15px 12px;border-radius:16px;background:#121a24e6;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;text-wrap:pretty}
+#words.on{opacity:1;transform:translate(-50%,0)}
+#words b{display:block;font-weight:650;font-size:16px;margin-bottom:3px}
+#words span{display:block;font-weight:400;font-size:14px;line-height:1.36;color:#d6d3cb}
+#feel{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:9px;height:50px;padding:0 22px 0 17px;border-radius:25px;background:#f6f3ec;color:#1c1206;font-weight:650;font-size:16px;white-space:nowrap;text-decoration:none;box-shadow:0 6px 24px #0007;animation:rise .5s cubic-bezier(.2,1.3,.4,1) both}
+#feel[hidden]{display:none}
+#feel:active{background:#fff}
+#feel:focus-visible{outline:2px solid #ffc27a;outline-offset:3px}
+@keyframes rise{from{transform:translate(-50%,16px);opacity:0}}
+.feel #words{bottom:calc(148px + env(safe-area-inset-bottom))}
+/* while the repair plays the picture belongs to him: one line of words, and Fix with its timer in the middle. A touch brings the other buttons back */
+nav{transition:opacity .5s .3s,transform .5s cubic-bezier(.3,0,.2,1)}
+nav button{transition:background .35s,color .35s,transform .12s,opacity .4s}
+.film:not(.peek) nav button:not(#fix){opacity:0;pointer-events:none}
+.film #words{background:none;text-align:center;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));padding:0;transform:translate(-50%,6px);width:min(420px,92vw)}
+.film #words.on{transform:translate(-50%,0)}
+.film #words b{font-size:19px;margin:0;text-shadow:0 1px 12px #000d,0 0 3px #000b}
+.film #words span{display:none}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#mute{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;color:#e9e6df;background:#121a24d9;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#mute.can{opacity:1;pointer-events:auto}
+#mute[aria-pressed=true] .w{display:none}
+#mute[aria-pressed=false] .x{display:none}
+@media (min-width:900px) and (orientation:landscape){#words{left:24px;bottom:24px;transform:translateY(8px);width:min(360px,28vw)}#words.on{transform:none}.feel #words{bottom:24px}}
+@media (pointer:fine) and (min-width:900px){nav button{flex-basis:80px;height:62px;font-size:13px}}
+</style>
+</head>
+<body>
+<img id="still" alt="" fetchpriority="high"><script>document.getElementById('still').src = 'assets/' + ({ '#jacket': 'jacket', '#coverall': 'coverall' }[location.hash] || 'start') + (innerWidth > innerHeight ? '-wide' : '-tall') + '.webp';</script>
+<canvas id="c" aria-label="Jorge working on a car in the driveway"></canvas>
+<div id="wait"><b></b><div class="ride"><div class="car"><div class="drops"></div><div class="beam"></div><svg class="shell" viewBox="0 0 112 50"><defs><linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4d8"/><stop offset=".55" stop-color="#c6bfb0"/><stop offset="1" stop-color="#8a8478"/></linearGradient></defs><path fill="url(#paint)" d="M5 41C3 33 4 25 7 19 9 9 13 4.500 22 3.600 36 2.400 50 2.400 60 4c8 1.300 14 6 21 12.500 11 1.300 20 3.600 23 8 2.600 4 2.600 10 2 14.500L99 41z"/><path fill="#26313d" d="M12 19C13.500 11 16 8 23 7.400 30 6.800 34 6.700 37 6.700V19.500zM40.500 6.700C48 6.500 55 6.800 59 7.700c6 1.400 11 5 17 11L41 19.500z"/><path fill="#5b7891" opacity=".5" d="M46 7l7 .2-9 12.200h-5zM18 9l5-1.300-7 11.500h-3z"/><path fill="none" stroke="#7c766b" stroke-width=".8" d="M39 7v31M69 14c3 8 2 16-2 24M7 26c30-3 66-3 97 0"/><path fill="#7c766b" d="M44 24.500h7v1.600h-7zM17 24.500h7v1.600h-7z"/><path fill="#ffdf9a" d="M97 22.500c4 .8 6.600 2 7.600 4l-.4 3.300-7-1.800z"/><path fill="#c23b2c" d="M5.300 24l3.700-.8-.6 6-3.600.3z"/><circle cx="24" cy="40" r="11.500" fill="#15171a"/><circle cx="86" cy="40" r="11.500" fill="#15171a"/></svg><div class="flap"></div><div class="wipe"></div><div class="wheel" style="left:14px"></div><div class="wheel" style="left:76px"></div></div></div></div>
+<button id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5m0-5l-5 5"/></svg></button>
+<div id="words" role="status"><b></b><span></span></div>
+<a id="feel" hidden href="clothes/index.html"><svg viewBox="0 0 24 24"><path d="M9.700 6.300a2.300 2.300 0 1 1 3.400 2c-.8.500-1.100 1-1.100 2l8.300 5.300c1.500 1 .9 3-.8 3h-15c-1.700 0-2.300-2-.8-3L12 10.300"/></svg>Feel the fabric</a>
+<nav>
+<button id="fix" hidden><svg viewBox="0 0 24 24"><path d="M14.6 6.6a4.2 4.2 0 0 1 5.4-2.3l-2.7 2.7.3 2 2 .3 2.7-2.7a4.2 4.2 0 0 1-5.6 5.1L8.4 20a2.1 2.1 0 0 1-3-3l8.300-8.3a4.200 4.200 0 0 1 .9-2.100z" transform="translate(-1.400 0)"/></svg><span class="t">Fix</span><i class="go" aria-hidden="true" style="font-style:normal"><svg viewBox="0 0 24 24"><path d="M14.6 6.6a4.2 4.2 0 0 1 5.4-2.3l-2.7 2.7.3 2 2 .3 2.7-2.7a4.2 4.2 0 0 1-5.6 5.1L8.4 20a2.1 2.1 0 0 1-3-3l8.300-8.3a4.200 4.200 0 0 1 .9-2.100z" transform="translate(-1.400 0)"/></svg><span class="t">Fix</span></i></button>
+<button id="yukon" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3l3 2 3-2 3.500 2 1 7.500-2.500.4-.6-3V21h-3.200L12 14l-1.200 7H7.600V9.900l-.6 3-2.500-.4L5.500 5z"/></svg><span class="n">Coverall</span></button>
+<button id="storm" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4c1.500 1.600 4.500 1.600 6 0l4 2.500 1.500 10-3 .5-.8-5V20H7.300v-8l-.8 5-3-.5L5 6.500zM12 5.500V20"/></svg><span class="n">Jacket</span></button>
+<button id="tarp" hidden aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9.500C6 5.500 9 4 12 4s6 1.500 9 5.500c-1 1.300-2 1.300-3 0-1 1.300-2 1.300-3 0-1 1.300-2 1.300-3 0-1 1.300-2 1.300-3 0-1 1.300-2 1.300-3 0-1 1.300-2 1.300-3 0zM4.500 11v9M19.500 11v9"/></svg>Tarp</button>
+<button id="rain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 14.500a4 4 0 0 1 .3-8 5.300 5.300 0 0 1 10 1.200 3.500 3.500 0 0 1 .2 6.800zM8.500 17.500l-1 3M12.500 17.500l-1 3M16.500 17.500l-1 3"/></svg>Rain</button>
+</nav>
+<script type="module" src="app.js?v=bff7d999"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Yours, full size</title>
+<script>
+// every file is asked for with this version; a cached copy of this page that is behind reloads itself once
+const V = 'v=8bf236d9';
+fetch(location.pathname, { cache: 'no-store' }).then((r) => r.text()).then((t) => { const m = /'(v=[0-9a-f]{8})'/.exec(t); if (m && m[1] !== V && sessionStorage.v !== m[1]) { sessionStorage.v = m[1]; fetch(location.href, { cache: 'reload' }).then(() => location.reload()); } }).catch(() => {});
+</script>
+<script src="trail.js?v=8bf236d9"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js?v=8bf236d9","./ar-page.js":"./ar-page.js?v=8bf236d9","./ar-page.js?v=00000000":"./ar-page.js?v=8bf236d9","./ar/RoomEnvironment.js":"./ar/RoomEnvironment.js?v=8bf236d9","./ar/RoomEnvironment.js?v=00000000":"./ar/RoomEnvironment.js?v=8bf236d9","./ar/ar.js":"./ar/ar.js?v=8bf236d9","./ar/ar.js?v=00000000":"./ar/ar.js?v=8bf236d9","./ar/button.js":"./ar/button.js?v=8bf236d9","./ar/button.js?v=00000000":"./ar/button.js?v=8bf236d9","./ar/example.js":"./ar/example.js?v=8bf236d9","./ar/example.js?v=00000000":"./ar/example.js?v=8bf236d9","./ar/page.js":"./ar/page.js?v=8bf236d9","./ar/page.js?v=00000000":"./ar/page.js?v=8bf236d9","./ar/rapier/rapier.es.js":"./ar/rapier/rapier.es.js?v=8bf236d9","./ar/rapier/rapier.es.js?v=00000000":"./ar/rapier/rapier.es.js?v=8bf236d9","./ar/sound.js":"./ar/sound.js?v=8bf236d9","./ar/sound.js?v=00000000":"./ar/sound.js?v=8bf236d9","./ar/stage.js":"./ar/stage.js?v=8bf236d9","./ar/stage.js?v=00000000":"./ar/stage.js?v=8bf236d9","./ar/thing.js":"./ar/thing.js?v=8bf236d9","./ar/thing.js?v=00000000":"./ar/thing.js?v=8bf236d9","./ar/wait.js":"./ar/wait.js?v=8bf236d9","./ar/wait.js?v=00000000":"./ar/wait.js?v=8bf236d9","./lib/RoomEnvironment.js":"./lib/RoomEnvironment.js?v=8bf236d9","./lib/RoomEnvironment.js?v=00000000":"./lib/RoomEnvironment.js?v=8bf236d9","./lib/three.module.js":"./lib/three.module.js?v=8bf236d9","./lib/three.module.js?v=00000000":"./lib/three.module.js?v=8bf236d9","./room.js":"./room.js?v=8bf236d9","./room.js?v=00000000":"./room.js?v=8bf236d9","./wait.js":"./wait.js?v=8bf236d9","./wait.js?v=00000000":"./wait.js?v=8bf236d9","./world.js":"./world.js?v=8bf236d9","./world.js?v=00000000":"./world.js?v=8bf236d9"}}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#857562;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tools{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);display:flex;gap:10px;justify-content:center}
+#tools button{font:600 17px/1 inherit;font-family:inherit;color:#15171c;background:#fff;border:0;border-radius:99px;padding:0 24px;min-height:54px;min-width:128px;box-shadow:0 4px 16px #0005;touch-action:manipulation}
+#tip{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 78px);text-align:center;color:#fff;text-shadow:0 1px 4px #000c;font-size:16px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .5s}
+#tip.on{opacity:.95}
+.pill{position:fixed;display:flex;align-items:center;gap:8px;min-height:48px;border-radius:99px;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px #0005;touch-action:manipulation}
+#back{left:calc(env(safe-area-inset-left) + 14px);top:calc(env(safe-area-inset-top) + 14px);padding:0 20px 0 14px;background:#15171cd9;color:#fff}
+#see{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:calc(env(safe-area-inset-bottom) + 84px);padding:0 24px;background:#e9c46a;color:#15171c;display:none}
+</style>
+<canvas id="view"></canvas><div id="tools"></div><div id="tip">Pull a sleeve</div>
+<a id="back" class="pill" href="../#coverall"><svg width="20" height="20" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5 8 13l8 8"/></svg>Back to the driveway</a>
+<a id="see" class="pill" href="ar.html#coverall">See it in your room</a>
+<script type="module">
+import { show, done } from './wait.js?v=00000000';
+import { startRoom } from './room.js?v=00000000';
+show();
+const trail = (w, m) => window.trail?.(w, m), $ = (s) => document.getElementById(s), tip = $('tip');
+// the address says which garment: #coverall or #jacket. The two links follow whichever is showing
+const named = () => (location.hash === '#jacket' ? 'storm' : 'yukon');
+const links = (n) => { const h = n === 'storm' ? '#jacket' : '#coverall'; $('back').href = '../' + h; $('see').href = 'ar.html' + h; if (location.hash !== h) history.replaceState(null, '', h); };
+links(named());
+startRoom({ trail, first: named(), shown: links }).then((world) => {
+  addEventListener('hashchange', () => { if (world.name !== named()) world.toggleGarment(); });
+  done(); trail('room ready'); tip.className = 'on'; if (window.isPhone) $('see').style.display = 'flex';
+  addEventListener('pointerdown', () => (tip.className = ''), { once: true });
+}).catch((e) => { done(); tip.textContent = 'Could not open this. Reload the page.'; tip.className = 'on'; trail('FAILED ' + e.message); console.error(e); });
+</script>
